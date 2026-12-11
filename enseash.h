@@ -2,11 +2,12 @@
 #define ENSEASH_H
 
 #define BUFFER_MAX_SIZE 4096
-#define PROMPT "\n \renseash %% "
+#define PROMPT "enseash %% "
 
 /* Common message for the ENSEASH shell */
-#define WELCOME_MESSAGE "Bienvenue dans le Shell ENSEA.\n \rPour quitter, tapez 'exit'."
+#define WELCOME_MESSAGE "Bienvenue dans le Shell ENSEA.\n \rPour quitter, tapez 'exit'.\n \r"
 #define ERROR_ARG_NOT_NULL "Erreur : le shell ENSEA ne prend pas d'arguments.\n \r"
+#define ERROR_READ_INPUT "Erreur lors de la lecture de l'entrée.\n \r"
 
 /**
  * @brief Writes the content of a buffer to the terminal.

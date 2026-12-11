@@ -30,6 +30,38 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
+    // main loop of the shell, waiting for user input and executing commands
+    while (true) {
+        // wait for user input
+        char input_buffer[BUFFER_MAX_SIZE];
+        ssize_t bytes_read = read(STDIN_FILENO, input_buffer, BUFFER_MAX_SIZE - 1);
+
+        // error reading input
+        if (bytes_read < 0) {
+            terminal_output(ERROR_READ_INPUT, false);
+            continue;
+        }
+
+        // null-terminate the buffer
+        input_buffer[bytes_read] = '\0';
+
+        // check if no input was provided (just a newline), if so, display the date and time
+        if (input_buffer[0] == '\n') {
+            char output_buffer[BUFFER_MAX_SIZE];
+            
+            time_t now = time(NULL);
+            struct tm *tm_info = localtime(&now);
+
+            strftime(output_buffer, sizeof(output_buffer), "%a %b %d, %H:%M:%S CET %Y", tm_info);
+            terminal_output(output_buffer, true);
+
+            continue;
+        }
+
+        // default case, just echo the input back to the user
+        terminal_output(input_buffer, true);
+    }
+
     // Display a newline and carriage return before exiting
     terminal_output("\n \r", false);
 
