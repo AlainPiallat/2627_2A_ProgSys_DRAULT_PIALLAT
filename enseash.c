@@ -44,26 +44,29 @@ int main(int argc, char *argv[]) {
 
         // null-terminate the buffer
         input_buffer[bytes_read] = '\0';
-
+        
         // check if no input was provided (just a newline), if so, display the date and time
-        if (input_buffer[0] == '\n') {
+        if (strncmp(input_buffer, COMMAND_NULL, strlen(COMMAND_NULL)) == 0) {
+            // If the user types "null", display the date and time
             char output_buffer[BUFFER_MAX_SIZE];
             
             time_t now = time(NULL);
             struct tm *tm_info = localtime(&now);
-
-            strftime(output_buffer, sizeof(output_buffer), "%a %b %d, %H:%M:%S CET %Y", tm_info);
+            
+            strftime(output_buffer, sizeof(output_buffer), "%a %b %d, %H:%M:%S CET %Y\n\r", tm_info);
             terminal_output(output_buffer, true);
-
+            
             continue;
         }
-
+        if (strncmp(input_buffer, COMMAND_EXIT, strlen(COMMAND_EXIT)) == 0 || input_buffer[0] == COMMAND_EOF) {
+            // If the user types "exit" or Ctrl+D, break the loop and exit the shell
+            terminal_output(EXIT_MESSAGE, false);
+            break;
+        }
+        
         // default case, just echo the input back to the user
         terminal_output(input_buffer, true);
     }
-
-    // Display a newline and carriage return before exiting
-    terminal_output("\n \r", false);
 
     return 0;
 }

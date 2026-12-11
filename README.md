@@ -11,3 +11,7 @@ On a également décidé de passer par une commande `terminal_output` pour les s
 ## exercice 2
 
 Pour cette exercice, le code c est le fichier [`enseash_2.c`](./enseash_2.c). Nous avons ajouté dans la fonction `main` une boucle infinie qui permet de lire les commandes entrées par l'utilisateur et de les exécuter. Pour l'instant on a ajouter la commande null, si rien n'est entré, alors l'entreé est juste un retour à la ligne, le programme affiche alors la date et l'heure actuelle, puis le prompt. On a également ajouté un cas par défaut qui affiche juste la commande entrée par l'utilisateur, puis le prompt.
+
+## exercice 3
+
+Pour cette exercice, le code c est le fichier [`enseash_3.c`](./enseash_3.c). On a ajouté la commande `exit` qui permet de quitter le shell. Si l'utilisateur entre cette commande, le programme affiche un message de sortie et quitte la boucle infinie, ce qui termine le programme. On a également ajouté la commande `EOF` (buffer vide) qui permet de quitter le shell de la même manière que la commande `exit` quand l'utilisateur appuie sur `Ctrl+D`.

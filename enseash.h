@@ -8,6 +8,12 @@
 #define WELCOME_MESSAGE "Bienvenue dans le Shell ENSEA.\n \rPour quitter, tapez 'exit'.\n \r"
 #define ERROR_ARG_NOT_NULL "Erreur : le shell ENSEA ne prend pas d'arguments.\n \r"
 #define ERROR_READ_INPUT "Erreur lors de la lecture de l'entrée.\n \r"
+#define EXIT_MESSAGE "Bye bye...\n \r"
+
+/* Commands for the ENSEASH shell */
+#define COMMAND_NULL "\n"
+#define COMMAND_EXIT "exit\n"
+#define COMMAND_EOF '\0'
 
 /**
  * @brief Writes the content of a buffer to the terminal.
