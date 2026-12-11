@@ -15,3 +15,7 @@ Pour cette exercice, le code c est le fichier [`enseash_2.c`](./enseash_2.c). No
 ## exercice 3
 
 Pour cette exercice, le code c est le fichier [`enseash_3.c`](./enseash_3.c). On a ajouté la commande `exit` qui permet de quitter le shell. Si l'utilisateur entre cette commande, le programme affiche un message de sortie et quitte la boucle infinie, ce qui termine le programme. On a également ajouté la commande `EOF` (buffer vide) qui permet de quitter le shell de la même manière que la commande `exit` quand l'utilisateur appuie sur `Ctrl+D`.
+
+## exercice 4
+
+Pour cette exercice, le code c est le fichier [`enseash_4.c`](./enseash_4.c). Maintenant, l'exécution est faite dans des processus fils. On a utilisé la fonction `fork` pour créer un processus fils qui exécute la commande entrée par l'utilisateur. Le processus père attend que le processus fils se termine avant de continuer à lire les commandes. On a également modifié le prompt et créé une nouvelle commande `terminal_prompt` dédiée qui permet de personnaliser le prompt avec un argument, dans la boucle infinie, on regarde le retour du fils (exit ou signal) pour l'afficher dans le prompt. Il nous reste à implementer la commande `signal` qui permet d'envoyer un signal depuis le processus fils vers le processus père pour verifier que le processus père parvient bien à les recevoir.

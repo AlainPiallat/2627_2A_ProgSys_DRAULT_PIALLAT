@@ -3,6 +3,10 @@
 
 #define BUFFER_MAX_SIZE 4096
 #define PROMPT "enseash %% "
+#define PROMPT_V2 "enseash"
+
+#define EXIT_SUCCESS 0
+#define EXIT_FAILURE 1
 
 /* Common message for the ENSEASH shell */
 #define WELCOME_MESSAGE "Bienvenue dans le Shell ENSEA.\n \rPour quitter, tapez 'exit'.\n \r"
@@ -14,6 +18,7 @@
 #define COMMAND_NULL "\n"
 #define COMMAND_EXIT "exit\n"
 #define COMMAND_EOF '\0'
+#define COMMAND_SIGNAL "signal\n"
 
 /**
  * @brief Writes the content of a buffer to the terminal.
@@ -23,9 +28,18 @@
  * the number of bytes written or -1 in case of an error.
  *
  * @param buffer A pointer to the character buffer to be written to the terminal.
- * @param prompt A boolean, 0 if the prompt is needed anything else if not.
  * @return The number of bytes written, or -1 if an error occurred.
  */
-int terminal_output(char *buffer, int prompt);
+int terminal_output(char *buffer);
+
+/**
+ * @brief Writes the prompt to the terminal.
+ *
+ * This function writes the prompt to the standard output (terminal) using the write system call.
+ *
+ * @param arg The argument to be included in the prompt.
+ * @return The number of bytes written, or -1 if an error occurred.
+ */
+int terminal_prompt(char *arg);
 
 #endif
