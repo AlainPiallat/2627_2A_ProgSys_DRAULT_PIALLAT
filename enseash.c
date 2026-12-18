@@ -27,6 +27,18 @@ int terminal_prompt(char *arg) {
     return 0;
 }
 
+int timeCalc(struct timespec start_time, double *elapsed_time) {
+    struct timespec end;
+
+    if(clock_gettime(CLOCK_MONOTONIC, &end) == -1) {
+        perror("clock_gettime");
+        return -1;
+    }
+    *elapsed_time = (end.tv_sec - start_time.tv_sec) + (end.tv_nsec - start_time.tv_nsec) / 1e9;
+    return 0;
+}
+
+
 int main(int argc, char *argv[]) {
     // Display the welcome message and prompt
     terminal_output(WELCOME_MESSAGE);
@@ -45,6 +57,12 @@ int main(int argc, char *argv[]) {
         char input_buffer[BUFFER_MAX_SIZE];
         ssize_t bytes_read = read(STDIN_FILENO, input_buffer, BUFFER_MAX_SIZE - 1);
 
+        //Set for time calculation
+        struct timespec start_time;
+        if(clock_gettime(CLOCK_MONOTONIC, &start_time) == -1) {
+            perror("clock_gettime");
+            return -1;
+        };
         // error reading input
         if (bytes_read < 0) {
             terminal_output(ERROR_READ_INPUT);
@@ -82,6 +100,14 @@ int main(int argc, char *argv[]) {
                 // terminating the shell (don't need to call exit() here)
                 kill(getpid(), SIGUSR1);
             }
+            if (strncmp(input_buffer, COMMAND_WAIT, strlen(COMMAND_WAIT)) == 0) {
+                // If the user types "wait", wait for a child process to finish
+                char output_buffer[BUFFER_MAX_SIZE];
+                snprintf(output_buffer, sizeof(output_buffer), "Wait 5 seconde \n");
+                terminal_output(output_buffer);
+                sleep(5);
+                exit(EXIT_SUCCESS);
+            }
             
             // default case, just echo the input back to the user
             terminal_output(input_buffer);
@@ -90,16 +116,20 @@ int main(int argc, char *argv[]) {
             // Parent process
             waitpid(pid, &status, 0);
         }
+        
+        // Calculate the elapsed time since the command was executed
+        double elapsed_time;
+        timeCalc(start_time, &elapsed_time);
 
         char prompt_info[64];
         if (pid > 0) {
             if (WIFEXITED(status)) {
                 int exit_status = WEXITSTATUS(status);
-                snprintf(prompt_info, sizeof(prompt_info), "[exit:%d]", exit_status);
+                snprintf(prompt_info, sizeof(prompt_info), "[exit:%d|%1.fms]", exit_status,elapsed_time * 1000);
                 terminal_prompt(prompt_info);
             } else if (WIFSIGNALED(status)) {
                 int signal_number = WTERMSIG(status);
-                snprintf(prompt_info, sizeof(prompt_info), "[sign:%d]", signal_number);
+                snprintf(prompt_info, sizeof(prompt_info), "[sign:%d|%1.fms]", signal_number,elapsed_time * 1000);
                 terminal_prompt(prompt_info);
             } else {
                 terminal_prompt("");

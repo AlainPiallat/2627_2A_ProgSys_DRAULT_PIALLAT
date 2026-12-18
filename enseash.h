@@ -19,6 +19,7 @@
 #define COMMAND_EXIT "exit\n"
 #define COMMAND_EOF '\0'
 #define COMMAND_SIGNAL "signal\n"
+#define COMMAND_WAIT "wait\n"
 
 /**
  * @brief Writes the content of a buffer to the terminal.
