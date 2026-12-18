@@ -4,6 +4,7 @@
 #define BUFFER_MAX_SIZE 4096
 #define PROMPT "enseash %% "
 #define PROMPT_V2 "enseash"
+#define COMMAND_MAX_ARG 10
 
 #define EXIT_SUCCESS 0
 #define EXIT_FAILURE 1
@@ -16,10 +17,11 @@
 
 /* Commands for the ENSEASH shell */
 #define COMMAND_NULL "\n"
-#define COMMAND_EXIT "exit\n"
+#define COMMAND_EXIT "exit"
 #define COMMAND_EOF '\0'
-#define COMMAND_SIGNAL "signal\n"
-#define COMMAND_WAIT "wait\n"
+#define COMMAND_SIGNAL "signal"
+#define COMMAND_WAIT "wait"
+#define COMMAND_HOSTNAME "hostname"
 
 /**
  * @brief Writes the content of a buffer to the terminal.

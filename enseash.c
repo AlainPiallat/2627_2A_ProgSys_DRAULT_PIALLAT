@@ -27,6 +27,18 @@ int terminal_prompt(char *arg) {
     return 0;
 }
 
+void argument_parsing(char *input_buffer, char **argc, int *argv) {
+    *argv = 0;
+
+    while (input_buffer != NULL && *argv < COMMAND_MAX_ARG) {
+        char *arg = strsep(&input_buffer, " \n");
+        if (arg == NULL) {
+            break;
+        }
+        argc[(*argv)++] = arg;
+    }
+}
+
 int timeCalc(struct timespec start_time, double *elapsed_time) {
     struct timespec end;
 
@@ -106,6 +118,18 @@ int main(int argc, char *argv[]) {
                 snprintf(output_buffer, sizeof(output_buffer), "Wait 5 seconde \n");
                 terminal_output(output_buffer);
                 sleep(5);
+                exit(EXIT_SUCCESS);
+            }
+            if (strncmp(input_buffer, COMMAND_HOSTNAME, strlen(COMMAND_HOSTNAME)) == 0) {
+                // Detect argument for hostname command
+                char* list_of_argument[COMMAND_MAX_ARG];
+                int nb_arg;
+                argument_parsing(&input_buffer[strlen(COMMAND_HOSTNAME)], list_of_argument, &nb_arg);
+                for (int i = 0; i < nb_arg; i++) {
+                    terminal_output(list_of_argument[i]);
+                    terminal_output(" ");
+                }
+                terminal_output("\n\r");
                 exit(EXIT_SUCCESS);
             }
             
