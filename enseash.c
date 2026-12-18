@@ -1,5 +1,10 @@
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <sys/socket.h>
+#include <sys/ioctl.h>
+#include <netinet/in.h>
+#include <net/if.h>
+#include <arpa/inet.h>
 #include <unistd.h>
 #include <string.h>
 #include <stdbool.h>
@@ -34,6 +39,9 @@ void argument_parsing(char *input_buffer, char **argc, int *argv) {
         char *arg = strsep(&input_buffer, " \n");
         if (arg == NULL) {
             break;
+        }
+        if (strlen(arg) == 0) {
+            continue; // Skip empty arguments
         }
         argc[(*argv)++] = arg;
     }
@@ -123,12 +131,49 @@ int main(int argc, char *argv[]) {
             if (strncmp(input_buffer, COMMAND_HOSTNAME, strlen(COMMAND_HOSTNAME)) == 0) {
                 // Detect argument for hostname command
                 char* list_of_argument[COMMAND_MAX_ARG];
-                int nb_arg;
+                int nb_arg=0;
                 argument_parsing(&input_buffer[strlen(COMMAND_HOSTNAME)], list_of_argument, &nb_arg);
+                int flags[2] = {0, 0}; // flags[0] for -h; flags[1] for -i
                 for (int i = 0; i < nb_arg; i++) {
                     terminal_output(list_of_argument[i]);
-                    terminal_output(" ");
+                    if (strncmp(list_of_argument[i], "-h", strlen("-h")) == 0) {
+                        flags[0] = 1;
+                    } else if (strncmp(list_of_argument[i], "--help", strlen("--help")) == 0) {
+                        flags[0] = 1;
+                    } else if (strncmp(list_of_argument[i], "-i", strlen("-i")) == 0) {
+                        flags[1] = 1;
+                    } else {
+                        char output_buffer[BUFFER_MAX_SIZE];
+                        snprintf(output_buffer, sizeof(output_buffer), ERROR_UNKNOWN_ARGUMENT, list_of_argument[i]);
+                        terminal_output(output_buffer);
+                        exit(EXIT_FAILURE);
+                    }
                 }
+                if (flags[0]) {
+                    terminal_output(HELP_HOSTNAME);
+                    exit(EXIT_SUCCESS);
+                } 
+                if (flags[1]) {
+                    int fd = socket(AF_INET, SOCK_DGRAM, 0);
+                    struct ifreq ifr;
+
+                    ifr.ifr_addr.sa_family = AF_INET;
+                    
+                    snprintf(ifr.ifr_name, IFNAMSIZ, "wlo1");
+
+                    ioctl(fd, SIOCGIFADDR, &ifr);
+
+                    close(fd);
+                    
+                    /* and more importantly */
+                    terminal_output(inet_ntoa(((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr));
+                    terminal_output("\n\r");
+                    exit(EXIT_SUCCESS);
+                }
+                // If no arguments are provided, display the hostname of the machine
+                char hostname[BUFFER_MAX_SIZE];
+                gethostname(hostname, sizeof(hostname));
+                terminal_output(hostname);
                 terminal_output("\n\r");
                 exit(EXIT_SUCCESS);
             }

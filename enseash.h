@@ -14,6 +14,7 @@
 #define ERROR_ARG_NOT_NULL "Erreur : le shell ENSEA ne prend pas d'arguments.\n \r"
 #define ERROR_READ_INPUT "Erreur lors de la lecture de l'entrée.\n \r"
 #define EXIT_MESSAGE "Bye bye...\n \r"
+#define ERROR_UNKNOWN_ARGUMENT "Unknown argument: %s\n \rUse -h or --help for more information.\n \r"
 
 /* Commands for the ENSEASH shell */
 #define COMMAND_NULL "\n"
@@ -22,6 +23,9 @@
 #define COMMAND_SIGNAL "signal"
 #define COMMAND_WAIT "wait"
 #define COMMAND_HOSTNAME "hostname"
+
+/* Help messages for ENSEASH shell commands */
+#define HELP_HOSTNAME "hostname [-h | --help] [-i]\n \rDisplay the hostname of the machine.\n \rOptions:\n \r  -h, --help\tShow this help message and exit.\n \r  -i\t\tDisplay the IP address of the machine.\n \r"
 
 /**
  * @brief Writes the content of a buffer to the terminal.
