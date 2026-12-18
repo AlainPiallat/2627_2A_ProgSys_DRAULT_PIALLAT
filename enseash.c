@@ -77,7 +77,10 @@ int main(int argc, char *argv[]) {
                 exit(EXIT_SUCCESS);
             }
             if (strncmp(input_buffer, COMMAND_SIGNAL, strlen(COMMAND_SIGNAL)) == 0) {
-                // todo envoyer un signal
+                // If the user types "signal", send a SIGUSR1 signal to a child process
+                // This will trigger the signal handler defined in the main process without
+                // terminating the shell (don't need to call exit() here)
+                kill(getpid(), SIGUSR1);
             }
             
             // default case, just echo the input back to the user
